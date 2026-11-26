@@ -1,0 +1,48 @@
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+import matplotlib.patches as mpatches
+
+fig, ax = plt.subplots(1, 1, figsize=(12, 8))
+ax.set_xlim(0, 10)
+ax.set_ylim(0, 10)
+ax.axis('off')
+
+boxes = [
+    ("CLI\nargparse", 1, 8, 1.8, 1.2),
+    ("Planner\nLLM → JSON steps", 1, 6, 1.8, 1.2),
+    ("Executor\nLoop + Judge", 1, 4, 1.8, 1.2),
+    ("Tools\nweb_search, calculator, file_reader", 1, 2, 1.8, 1.2),
+    ("Retry\nmax 2 retries", 4.5, 6, 1.8, 1.2),
+    ("Logger\nJSONL → logs/", 4.5, 4, 1.8, 1.2),
+    ("Reporter\nLLM → report.md/json", 4.5, 2, 1.8, 1.2),
+    ("Monitor\nLLM Judge → metrics", 8, 5, 1.8, 1.2),
+]
+
+for label, x, y, w, h in boxes:
+    rect = mpatches.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.1", facecolor="#e8f0fe", edgecolor="#1a73e8", linewidth=2)
+    ax.add_patch(rect)
+    ax.text(x + w/2, y + h/2, label, ha='center', va='center', fontsize=10, fontweight='bold')
+
+arrows = [
+    ((2.8, 8.6), (4.5, 8.6)),
+    ((2.8, 6.6), (4.5, 6.6)),
+    ((2.8, 4.6), (4.5, 4.6)),
+    ((2.8, 2.6), (4.5, 2.6)),
+    ((1.9, 7.2), (1.9, 6.2)),
+    ((1.9, 5.2), (1.9, 4.2)),
+    ((1.9, 3.2), (1.9, 2.2)),
+    ((6.3, 6.6), (8, 6.6)),
+    ((6.3, 4.6), (8, 5.6)),
+    ((6.3, 2.6), (8, 3.6)),
+]
+
+for (x1, y1), (x2, y2) in arrows:
+    ax.annotate('', xy=(x2, y2), xytext=(x1, y1),
+                arrowprops=dict(arrowstyle='->', lw=1.5, color='#1a73e8'))
+
+ax.text(5, 9.5, "agent-intern Architecture", ha='center', fontsize=14, fontweight='bold')
+plt.tight_layout()
+plt.savefig('docs/architecture.png', dpi=150, bbox_inches='tight')
+plt.close()
+print("architecture.png generated")

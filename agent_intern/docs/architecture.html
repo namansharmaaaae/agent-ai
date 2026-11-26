@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>agent-intern Architecture</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({ startOnLoad: true });</script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { text-align: center; }
+    .mermaid { text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>agent-intern Architecture</h1>
+  <div class="mermaid">
+flowchart TD
+    CLI[CLI<br/>argparse] --> Planner
+    Planner[Planner<br/>LLM → JSON steps] --> Executor
+    Executor[Executor<br/>Loop + Judge] --> Tools
+    Tools[Tools<br/>web_search, calculator, file_reader] --> Executor
+    Executor --> Retry{Retry?\nmax 2}
+    Retry -->|yes| Executor
+    Retry -->|no| Reporter
+    Executor --> Logger
+    Logger[Logger<br/>JSONL → logs/] --> Reporter
+    Reporter[Reporter<br/>LLM → report.md/json] --> Output[report.md + report.json]
+
+    subgraph Monitoring
+        Monitor[Monitor<br/>LLM Judge → metrics]
+        GenTraces[gen_traces.js<br/>~20 synthetic traces]
+        Eval[eval/monitoring_report.md<br/>precision/recall/F1 + confusion matrix]
+    end
+
+    GenTraces --> Monitor
+    Monitor --> Eval
+
+  </div>
+</body>
+</html>

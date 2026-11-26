@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An AI agent that plans, researches and writes reports on any topic.">
+  <meta name="theme-color" content="#130F3A">
+  <title>Research Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="stage">
+    <div class="stage-inner">
+      <div class="brand">Research Agent</div>
+
+      <h1 class="hero-title">What should the agent figure out?</h1>
+      <p class="hero-sub">Give it a goal. It plans the steps, gathers sources and writes the report.</p>
+
+      <section class="console" aria-label="Task input">
+        <label for="goal-input" class="visually-hidden">Research goal</label>
+        <textarea
+          id="goal-input"
+          maxlength="2000"
+          placeholder="e.g. Compare solid-state and lithium-ion batteries and summarize the trade-offs"
+          rows="3"
+        ></textarea>
+        <div class="console-bar">
+          <div class="examples" id="examples">
+            <button type="button" class="example" data-goal="Research the latest developments in quantum computing and create a summary report">Quantum computing</button>
+            <button type="button" class="example" data-goal="Explain how mRNA vaccines work and summarize their main benefits and limits">mRNA vaccines</button>
+            <button type="button" class="example" data-goal="Compare solar and wind power in cost, reliability and environmental impact">Solar vs wind</button>
+          </div>
+          <button id="run-btn" class="btn btn-primary" disabled>
+            <span class="btn-text">Run agent</span>
+            <span class="btn-loading hidden">
+              <span class="spinner"></span>
+              Starting
+            </span>
+          </button>
+        </div>
+      </section>
+    </div>
+    <div class="scanline" aria-hidden="true"></div>
+  </header>
+
+  <main class="workspace">
+    <aside class="rail">
+      <section class="panel status-section hidden" id="status-section" aria-live="polite">
+        <div class="section-header">
+          <h2>Progress</h2>
+          <span id="run-id-badge" class="badge"></span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="status-message" id="status-message">Starting up</div>
+        <div class="step-indicator" id="step-indicator"></div>
+        <div class="elapsed-time-container">
+          <span class="elapsed-time-label">Elapsed</span>
+          <span id="elapsed-time" class="elapsed-time">0:00</span>
+        </div>
+      </section>
+    </aside>
+
+    <div class="feed">
+      <section class="panel plan-section hidden" id="plan-section">
+        <h2>Plan</h2>
+        <div id="plan-steps" class="plan-steps"></div>
+      </section>
+
+      <section class="panel steps-section hidden" id="steps-section">
+        <h2>Execution</h2>
+        <div id="steps-container" class="steps-container"></div>
+      </section>
+
+      <section class="panel research-section hidden" id="research-section">
+        <h2>Sources</h2>
+        <div id="research-results" class="research-results"></div>
+      </section>
+
+      <section class="report-section hidden" id="report-section">
+        <div class="section-header">
+          <h2>Report</h2>
+          <button id="download-btn" class="btn btn-secondary" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download report
+          </button>
+        </div>
+        <article id="report-content" class="report-content"></article>
+      </section>
+
+      <section class="panel error-section hidden" id="error-section" role="alert">
+        <h2>The run stopped</h2>
+        <div id="error-message" class="error-message"></div>
+        <button id="retry-btn" class="btn btn-primary">Try again</button>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

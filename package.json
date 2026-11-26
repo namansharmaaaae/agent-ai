@@ -1,0 +1,28 @@
+{
+  "name": "ai-agent",
+  "version": "1.0.0",
+  "description": "Agentic AI Workflow Automation System - Node.js port with browser dashboard",
+  "main": "agent_intern/agent.js",
+  "type": "module",
+  "scripts": {
+    "start": "node agent_intern/agent.js",
+    "start:server": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test agent_intern/tests/*.test.js",
+    "test:watch": "node --test --watch agent_intern/tests/*.test.js",
+    "gen-traces": "node agent_intern/eval/gen_traces.js",
+    "monitor": "node agent_intern/monitor.js",
+    "make-samples": "node agent_intern/make_samples.js",
+    "architecture": "node agent_intern/docs/gen_architecture.js"
+  },
+  "keywords": ["agent", "ai", "workflow", "automation"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "openai": "^4.56.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {}
+}
